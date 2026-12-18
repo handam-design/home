@@ -157,7 +157,7 @@ textarea{min-height:96px;resize:vertical}
 .opts{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:6px}
 .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:15px;cursor:pointer}
 .opts input,.agree input{width:16px;min-height:16px;accent-color:#2c343f}
-.agree{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.agree{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)} .pvbox{font-size:13px;line-height:1.7;color:var(--soft);border:1px solid var(--hair);padding:10px 12px} .pvbox b{font-weight:500;color:var(--ink)}
 .send{justify-self:start;min-height:48px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-family:inherit;font-size:15px;font-weight:400;cursor:pointer}
 .send:hover{background:transparent;color:var(--ink)}
 .msg{grid-column:1/-1;font-size:14px;padding:12px 0;border-top:1px solid var(--cyan)}
@@ -316,7 +316,7 @@ dialog .totop{position:absolute}
       <div class="f"><label for="ar">면적 (평)</label><input id="ar" inputmode="numeric" placeholder="예: 32"></div>
       <div class="f"><label for="bd">예산</label><select id="bd"><option>미정</option><option>500만 원 미만 (부분 공사)</option><option>500 ~ 1,500만 원</option><option>1,500 ~ 3,000만 원</option><option>3,000만 ~ 1억 원</option><option>1억 원 이상</option></select></div>
       <div class="f full"><label for="ms">하고 싶은 이야기</label><textarea id="ms" placeholder="지역, 희망 시기, 원하시는 분위기"></textarea></div>
-      <label class="agree f full"><input type="checkbox" id="ag">개인정보 수집·이용에 동의합니다 (상담 목적, 상담 후 1년 보관)</label>
+      <div class="pvbox f full"><b>개인정보 수집·이용 동의 (필수)</b><br>· 수집 항목: 이름, 연락처, 공간·면적·예산, 남기신 이야기<br>· 이용 목적: 상담 연락과 견적 안내<br>· 보관 기간: 접수일로부터 1년 후 파기<br>· 동의하지 않으실 수 있습니다. 다만 동의하지 않으시면 온라인 신청은 할 수 없고, 전화로 상담하실 수 있습니다. <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a></div>       <label class="agree f full"><input type="checkbox" id="ag">위 내용을 읽었고, 개인정보 수집·이용에 동의합니다</label>
       <p class="err f full" id="err" hidden></p>
       <button class="send" type="submit">신청하기</button>
       <p class="small f full">남겨 주신 연락처로 담당자가 연락드립니다. 급하시면 0507-1328-0798로 전화 주세요.</p>
@@ -337,7 +337,7 @@ dialog .totop{position:absolute}
     <div><small>대표</small>김정범</div>
     <div><small>사업자등록번호</small>505-06-19194</div>
     <div><small>분야</small>인테리어 · 3D</div>
-    <div><small>네이버 블로그</small><a href="https://blog.naver.com/handam_design" target="_blank" rel="noopener">blog/handam_design</a></div>
+    <div><small>네이버 블로그</small><a href="https://blog.naver.com/handam_design" target="_blank" rel="noopener">blog/handam_design</a></div>     <div><small>개인정보</small><a href="privacy.html"><b>개인정보 처리방침</b></a></div>
   </div>
 </div>
 </main>
@@ -483,7 +483,7 @@ form.addEventListener("submit",e=>{e.preventDefault();
   const btn=form.querySelector(".send");if(btn.disabled)return;btn.disabled=true;btn.textContent="보내는 중…";
   const body=new URLSearchParams({form:"homepage-consult",name:nm,phone:document.getElementById("ph").value.trim(),
     kind:(form.querySelector("input[name=k]:checked")||{}).value||"",area:document.getElementById("ar").value.trim(),
-    budget:document.getElementById("bd").value,message:document.getElementById("ms").value.trim(),website:document.getElementById("hpw").value});
+    budget:document.getElementById("bd").value,message:document.getElementById("ms").value.trim(),website:document.getElementById("hpw").value,consent:"Y",cv:"2026-12-18"});
   const done=(ok)=>{btn.disabled=false;btn.textContent="신청하기";
     const g=document.getElementById("okDlg");g.classList.toggle("bad",!ok);
     document.getElementById("okI").textContent=ok?"✓":"!";
